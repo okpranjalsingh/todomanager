@@ -23,6 +23,8 @@ class RegisterUserView(generics.CreateAPIView):
 class TaskListCreateView(generics.ListCreateAPIView):
     serializer_class = TaskSerializer
     permission_classes = [permissions.IsAuthenticated]
+    filter_backends=['DjangoFilterBackend']
+    filterset_fields=['completed']
 
     def get_queryset(self):
         return Task.objects.filter(owner= self.request.user)
