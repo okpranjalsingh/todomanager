@@ -11,6 +11,7 @@ from .serializers import (
 from django.contrib.auth.models import User
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+from django_filters.rest_framework import DjangoFilterBackend
 
 
 
@@ -23,7 +24,7 @@ class RegisterUserView(generics.CreateAPIView):
 class TaskListCreateView(generics.ListCreateAPIView):
     serializer_class = TaskSerializer
     permission_classes = [permissions.IsAuthenticated]
-    filter_backends=['DjangoFilterBackend']
+    filter_backends=[DjangoFilterBackend]
     filterset_fields=['completed']
 
     def get_queryset(self):
