@@ -40,4 +40,6 @@ class TaskRetriveUpdateDeleteView(generics.RetrieveUpdateDestroyAPIView):
 
     def get_queryset(self):
         return Task.objects.filter(owner = self.request.user)
-    
+
+class Debug:
+    pass
